@@ -1,0 +1,98 @@
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+
+{# autocomplete="off"#}
+
+
+
+
+
+{#<!DOCTYPE html>#}
+<html>
+<head>
+<title>LAI LOGIN PAGE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Blend  Login Form template Responsive, Login form web template,Flat Pricing tables,Flat Drop downs  Sign up Web Templates, Flat Web Templates, Login sign up Responsive web template, SmartPhone Compatible web template, free WebDesigns for Nokia, Samsung, LG, SonyEricsson, Motorola web design" />
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+<!-- Custom Theme files -->
+<link href="../static/login/css/style.css" rel="stylesheet" type="text/css" media="all" />
+
+<link href="../static/login/css/font-awesome.css" rel="stylesheet"> <!-- Font-Awesome-Icons-CSS -->
+
+<!-- //Custom Theme files -->
+<!-- web font -->
+<link href="//fonts.googleapis.com/css?family=Vollkorn+SC:400,600,700,900&amp;subset=cyrillic,cyrillic-ext,latin-ext,vietnamese" rel="stylesheet">
+<link href="//fonts.googleapis.com/css?family=Acme" rel="stylesheet">
+<!-- //web font -->
+
+ <script type="text/javascript">
+    // Disable the back button by manipulating history
+    history.pushState(null, null, window.location.href);
+    window.onpopstate = function() {
+        history.pushState(null, null, window.location.href);
+    };
+</script>
+</head>
+<body>
+	<!-- main -->
+	<div class="main">
+		<h1>LAI LOGIN FORM</h1>
+		<div class="main-w3lsrow">
+			<!-- login form -->
+			<div class="login-form login-form-left">
+				<div class="agile-row">
+					<h2>Login Here</h2>
+					<div class="login-agileits-top">
+						<form action="/login_post"  method="post">
+                            {% csrf_token %}
+							<p style="color: black
+">Email </p>
+							<input type="text" class="name"  name="textfield" required=""/>
+							<p style="color: black">Password</p>
+							<input type="password" class="password" name="textfield2" required="" />
+{#							<label class="anim">#}
+{#								<input type="checkbox" class="checkbox">#}
+{#								<span> Remember me ?</span> #}
+{#							</label>   #}
+							<input type="submit" value="Login">
+						</form>
+					</div>
+					<div class="login-agileits-bottom">
+						<h6><a  style="color: brown" href="/forget_password">Forgot Password</a></h6>
+					</div>
+					<div class="login-agileits-bottom1">
+{#						<h3>(or)</h3>#}
+
+					</div>
+					<div class="social_icons agileinfo">
+{#						<ul class="top-links">#}
+{#									<li><a href="#"><i class="fa fa-facebook"></i></a></li>#}
+{#									<li><a href="#"><i class="fa fa-twitter"></i></a></li>#}
+{#									<li><a href="#"><i class="fa fa-linkedin"></i></a></li>#}
+{#									<li><a href="#"><i class="fa fa-google-plus"></i></a></li>#}
+{#								</ul>#}
+					</div>
+
+				</div>
+			</div>
+		</div>
+		<!-- copyright -->
+
+		<!-- //copyright -->
+	</div>
+	<!-- //main -->
+{#<script>#}
+{#    // Add event listener for beforeunload to warn users#}
+{#    window.addEventListener('beforeunload', function(event) {#}
+{#        // Display a warning message#}
+{#        event.preventDefault();#}
+{#        event.returnValue = 'Are you sure you want to leave this page?';#}
+{#    });#}
+{#</script>#}
+</body>
+</html>

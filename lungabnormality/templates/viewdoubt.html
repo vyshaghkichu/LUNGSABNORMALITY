@@ -1,0 +1,150 @@
+{#{% extends 'base.html' %}#}
+{#{% block body %}#}
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#<form action="" method="get">#}
+{#<table width="667" border="1">#}
+{#  <tr>#}
+{#    <td width="94" height="33">Sl no</td>#}
+{#    <td width="104">User</td>#}
+{#    <td width="307"> Doubt </td>#}
+{#    <td width="134">Date</td>#}
+{#      <td width="134">Reply</td>#}
+{#  </tr>#}
+{#    {% for i in data %}#}
+{#  <tr>#}
+{#    <td>&nbsp;{{ forloop.counter }}</td>#}
+{#    <td>&nbsp;{{ i.USERID.name }}</td>#}
+{#    <td>&nbsp;{{ i.doubt }}</td>#}
+{#    <td>&nbsp;{{ i.date }}</td>#}
+{#      <td>{% if i.reply == 'pending' %} <a href="/doubtreply/{{ i.id }}">Reply</a> {% else %} {{ i.reply }} {% endif %} </td>#}
+{##}
+{#  </tr>#}
+{#    {% endfor %}#}
+{#</table>#}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{##}
+{#{% endblock %}#}
+{% extends 'adminindex.html' %}
+{% block body %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Large Table Design</title>
+<style>
+{#    body {#}
+{#        font-family: 'Roboto', Arial, sans-serif;#}
+{#        background-color: #f7f9fc;#}
+{#        margin: 0;#}
+{#        padding: 20px;#}
+{#    }#}
+
+    form {
+        width: 95%;
+        margin: auto;
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 18px;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 20px 15px;
+        border: 1px solid #e0e0e0;
+    }
+
+    th {
+        background-color: #8e0cff;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f4f6f9;
+    }
+
+    tr:hover {
+        background-color: #eaf3ff;
+    }
+
+    td a {
+        color: #b400ff;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    td a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        table {
+            font-size: 16px;
+        }
+        th, td {
+            padding: 15px 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+<form action="" method="get">
+    <h1>Doubts Lists</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Sl no</th>
+                <th>User</th>
+                <th>Doubt</th>
+                <th>Date</th>
+                <th>Reply</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.USERID.name }}</td>
+                <td>{{ i.doubt }}</td>
+                <td>{{ i.date }}</td>
+                <td>
+                    {% if i.reply == 'pending' %}
+                        <a href="/doubtreply/{{ i.id }}">Reply</a>
+                    {% else %}
+                        {{ i.reply }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</form>
+</body>
+</html>
+{% endblock %}

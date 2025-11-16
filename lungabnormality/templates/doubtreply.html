@@ -1,0 +1,163 @@
+{#{% extends 'base.html' %}#}
+{#{% block body %}#}
+{#<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">#}
+{#<html xmlns="http://www.w3.org/1999/xhtml">#}
+{#<head>#}
+{#<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />#}
+{#<title>Untitled Document</title>#}
+{#</head>#}
+{##}
+{#<body>#}
+{##}
+{#<form action="/doubtreply_post" method="post">#}
+{#   {% csrf_token %}#}
+{#    <table width="200" border="1">#}
+{#  <tr>#}
+{##}
+{#  </tr>#}
+{#  <tr>#}
+{#    <td>&nbsp;Reply</td>#}
+{#    <td><label>#}
+{#      <input type="text" name="textfield" />#}
+{#    </label></td>#}
+{#  </tr>#}
+{#    <tr>#}
+{#        <td colspan="2"><input type="submit" value="Send Reply"/></td>#}
+{#    </tr>#}
+{#</table>#}
+{##}
+{#</form>#}
+{#</body>#}
+{#</html>#}
+{#{% endblock %}#}
+
+{% extends 'adminindex.html' %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reply Form</title>
+<style>
+    /* General Body Styling */
+{#    body {#}
+{#        font-family: 'Poppins', sans-serif;#}
+{#        margin: 0;#}
+{#        padding: 0;#}
+{#        display: flex;#}
+{#        justify-content: center;#}
+{#        align-items: center;#}
+{#        min-height: 100vh;#}
+{#        background: linear-gradient(135deg, #6a11cb, #2575fc);#}
+{#    }#}
+
+    /* Form Styling */
+    form {
+        background: #ffffff;
+        width: 100%;
+        max-width: 450px;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    h2 {
+        margin: 0;
+        text-align: center;
+        font-size: 24px;
+        color: #444;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .input-group {
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    label {
+        position: absolute;
+        top: 50%;
+        left: 10px;
+        transform: translateY(-50%);
+        background: #ffffff;
+        padding: 0 5px;
+        font-size: 16px;
+        color: #aaa;
+        transition: all 0.3s ease;
+        pointer-events: none;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 15px 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        color: #333;
+        background: #f9f9f9;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+        border-color: #6a11cb;
+        background: #ffffff;
+        box-shadow: 0 0 8px rgba(106, 17, 203, 0.5);
+    }
+
+    input[type="text"]:focus + label,
+    input[type="text"]:not(:placeholder-shown) + label {
+        top: -10px;
+        font-size: 12px;
+        color: #6a11cb;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(90deg, #6a11cb, #2575fc);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    input[type="submit"]:active {
+        transform: scale(1);
+    }
+
+    .form-footer {
+        text-align: center;
+        font-size: 12px;
+        color: #777;
+    }
+</style>
+</head>
+<body>
+<form action="/doubtreply_post" method="post">
+   {% csrf_token %}
+   <h2>Reply to Query</h2>
+   <div class="input-group">
+       <input type="text" id="reply" name="textfield" placeholder=" " required pattern="[a-zA-Z ]{1,30}[a-zA-Z][a-zA-Z ]{0,30}"/>
+       <label for="reply">Your Reply</label>
+   </div>
+   <input type="submit" value="Send Reply" />
+   <div class="form-footer">
+       Thank you for taking the time to respond.
+   </div>
+</form>
+</body>
+</html>
+{% endblock %}
